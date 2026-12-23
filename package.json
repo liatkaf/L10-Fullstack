@@ -1,0 +1,10 @@
+{
+  "name": "liat-ai-mission-control",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/api.test.mjs tests/frontend.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

@@ -202,3 +202,293 @@ Return a structured report containing:
 10. Readiness for Phase 2.
 
 Execute the work now, rather than simply describing the commands.
+
+## Phase 2 prompt and working decisions
+
+Liat asked Codex to continue from the published Phase 1 baseline at commit `164ebfd60a2f2e2067917997b9525b3378df6fb0`, read the six project documents, and build and test the real application locally.
+
+- Create a responsive futuristic dashboard introducing Liat and her Technology Management studies at Bar-Ilan University. Give Atlas, Nova, and Orion distinct amber, violet, and teal identities and identify them as educational simulations.
+- Implement agent and mission selection, real HTTP execution, ready/processing/completed/failed feedback, structured output, session telemetry, a JSON viewer, a request-flow visualization, and session reset.
+- Implement a module-format Cloudflare Worker with a public JSON endpoint, mission-specific server logic, validation, CORS, structured errors, request IDs, and timestamps.
+- Use Wrangler if available. If npm remains blocked, serve the same Worker module with a dependency-free local Node harness.
+- Run API, integration, loading, and error tests. Review desktop, mobile, keyboard, and accessibility behavior wherever browser testing is available. Report actual results and genuine blockers.
+- Update the project plan, README, prompt log, architecture, and AI workflow. Record the Phase 1 PowerShell exit-code and Git ownership issues and keep credentials and binaries outside Git.
+- Complete local implementation and verification before Phase 3. Keep Cloudflare deployment, the Quick Tunnel, remote publication, and grading screenshots outside this phase.
+
+Codex used Node's Fetch API, test runner, and HTTP server. Mission results and the catalog live in the Worker. The frontend uses DOM text APIs for all result strings, and its statistics reflect successful responses received in the current session. Wrangler was unavailable because npm registry access failed with `EACCES`.
+
+# L10 — PHASE 3
+# CLOUDFLARE PRODUCTION DEPLOYMENT
+
+Continue working autonomously on Liat's AI Mission Control.
+
+Phase 1 GitHub setup is verified.
+Phase 2 implementation is complete.
+All 24 automated tests passed.
+The user also successfully opened the local dashboard and executed a Nova mission in a real desktop browser.
+
+Public GitHub repository:
+https://github.com/liatkaf/L10-Fullstack
+
+Read the existing project files before making changes.
+
+## 1. MINOR UX IMPROVEMENTS
+
+Preserve the existing professional visual design.
+
+Make only these targeted improvements:
+
+- Reduce excessive hero section height where appropriate.
+- Add a prominent "Launch Mission Control" button that navigates to the specialist selection section.
+- Verify responsive behavior at common mobile viewport widths where possible.
+- Preserve all existing functionality and visual identities.
+
+Run the existing automated tests after these changes and fix regressions.
+
+## 2. CLOUDFLARE DEPLOYMENT PREPARATION
+
+Prepare production deployment for two separate Cloudflare services:
+
+- Frontend: Cloudflare Pages, with a permanent pages.dev URL.
+- Backend: Cloudflare Worker, with a permanent workers.dev URL.
+
+Do not deploy the frontend as a Worker with static assets.
+The lecturer explicitly requires Cloudflare Pages.
+
+Inspect existing package manifests and Worker configuration.
+
+Use an official, project-local Wrangler installation and record the package version and lockfile.
+
+Suggested deployment names:
+
+Pages: liat-ai-mission-control
+Worker: liat-mission-api
+
+Check availability and avoid overwriting unrelated existing resources.
+
+## 3. AUTHENTICATION AND AUTOMATION
+
+The user already has a verified Cloudflare account.
+
+Previous Codex sessions had restricted shell network access.
+However, npm registry connectivity succeeded in normal Windows PowerShell.
+
+Attempt deployment autonomously only if the current environment permits it.
+
+If restricted, create a reviewed PowerShell automation script named deploy-phase3.ps1 that can be executed from normal Windows PowerShell.
+
+The script must:
+
+- Validate the project directory.
+- Install or reuse project-local Wrangler.
+- Verify the Wrangler version.
+- Check Cloudflare authentication.
+- Initiate official OAuth browser login if authentication is required.
+- Allow the user to approve Cloudflare authorization.
+- Never request or expose passwords or API tokens.
+- Validate the selected Cloudflare account.
+- Deploy the Worker first.
+- Obtain and verify its actual workers.dev URL.
+- Configure site/config.js with that verified production endpoint.
+- Create or reuse the intended Cloudflare Pages project safely.
+- Deploy the site directory to the production main branch.
+- Obtain and verify the actual pages.dev URL.
+- Stop immediately on a critical failure.
+- Report actual execution results.
+
+Do not bypass sandbox or security restrictions.
+
+Use tested PowerShell native exit-code handling, avoiding the previous LASTEXITCODE scope bug.
+
+## 4. PRODUCTION QUALITY ASSURANCE
+
+Verify the deployed services:
+
+- Public Pages URL returns HTTP 200.
+- Worker URL returns valid JSON.
+- All supported missions return valid responses.
+- Invalid requests return appropriate error responses.
+- CORS allows requests from the deployed Pages frontend.
+- The production frontend points to the real Worker URL, not localhost.
+- The frontend displays actual backend responses.
+- Both services are accessible without authentication.
+- Neither service depends on the user's local computer remaining on.
+
+Run the existing 24 automated tests and additional production smoke tests wherever applicable.
+
+Clearly distinguish completed tests from unverified browser checks.
+
+## 5. DOCUMENTATION
+
+Update the project documentation with:
+
+- Actual permanent Pages URL.
+- Actual permanent Worker URL.
+- Deployment procedure.
+- Wrangler version.
+- Actual production test results.
+- Any genuine deployment issues and fixes.
+
+Record this prompt in PROMPTS.md.
+
+Do not fabricate production URLs, screenshots, or test outcomes.
+
+## 6. EXECUTION BOUNDARY
+
+Complete Phase 3 only.
+
+Do not open the Cloudflare Tunnel yet.
+Do not generate fake screenshots.
+Do not submit the assignment.
+Do not push unreviewed changes to GitHub.
+
+## FINAL REPORT
+
+Provide:
+
+1. UX improvements.
+2. Automated test results.
+3. Deployment status.
+4. Actual Pages URL.
+5. Actual Worker URL.
+6. Production smoke-test results.
+7. Authentication status.
+8. Security audit results.
+9. Remaining blockers.
+10. Exact commands for running deploy-phase3.ps1 if external execution is necessary.
+
+Execute the work autonomously rather than only describing the process.
+
+# L10 — PHASE 4
+# CLOUDFLARE QUICK TUNNEL EXPERIMENT
+
+Continue autonomously on Liat's AI Mission Control.
+
+Phases 1–3 are complete.
+
+Verified production URLs:
+
+Frontend:
+https://liat-ai-mission-control.pages.dev
+
+Backend:
+https://liat-mission-api.liatkaf2003.workers.dev
+
+All 24 local tests and production smoke tests passed.
+
+Read DEPLOYMENT.md and the existing project documentation.
+
+## OBJECTIVE
+
+Demonstrate temporary public access to a separate local HTML page through Cloudflare Quick Tunnel, and prove that the same public URL becomes unavailable after closing the tunnel.
+
+## 1. LOCAL PAGE
+
+Inspect the existing local/hello.html.
+
+Ensure that it includes:
+
+- Project and student nickname.
+- A clear explanation that the page is served from the student's computer.
+- A live JavaScript clock.
+- A distinctive local-only design.
+- No sensitive or personal information.
+
+Keep the local directory isolated from other project files and private data.
+
+## 2. AUTOMATED TUNNEL EXPERIMENT
+
+Create a PowerShell 5.1-compatible automation script named run-tunnel-demo.ps1.
+
+The script must:
+
+1. Validate the project directory.
+2. Locate Python and the already installed cloudflared executable.
+3. Verify that the selected local port is available.
+4. Start a Python HTTP server bound only to 127.0.0.1, serving only the local directory.
+5. Verify the local page returns HTTP 200.
+6. Open a Cloudflare Quick Tunnel to the local HTTP server.
+7. Capture the actual temporary trycloudflare.com URL.
+8. Verify that the public URL serves the correct local page.
+9. Display the public URL clearly.
+10. Wait for the user to capture an authentic screenshot from a mobile phone using cellular connectivity.
+11. On user confirmation, stop only the cloudflared process created by this script.
+12. Keep the Python HTTP server running.
+13. Verify that the original public tunnel URL is no longer accessible.
+14. Verify that the local HTTP page remains accessible.
+15. Allow the user to refresh the same public URL and capture the second screenshot.
+16. After user confirmation, stop only the Python process created by this script.
+
+Never terminate unrelated processes.
+
+Do not expose the project root, private folders, credentials, or files other than the intended local page.
+
+## 3. EVIDENCE
+
+Create TUNNEL.md based only on actual execution results, including:
+
+- Actual temporary tunnel URL.
+- Experiment start and end timestamps.
+- Local server availability.
+- Public accessibility before closure.
+- Result after closing the tunnel.
+- Verification that the local server remained available.
+- Explanation of why Quick Tunnel access is temporary.
+- Security considerations.
+
+Prepare the following screenshot paths:
+
+screens/04-tunnel-open.png
+screens/05-tunnel-closed.png
+
+The screenshots must be captured genuinely by the user.
+Never fabricate screenshots or claim that pending evidence exists.
+
+## 4. SAFETY AND VALIDATION
+
+Use the previously corrected PowerShell exit-code handling.
+
+Display progress messages and sanitized diagnostics.
+
+Use bounded retries when checking public availability.
+
+If Cloudflare network access is restricted inside Codex, do not repeatedly attempt blocked operations.
+
+Instead, prepare and test the script offline wherever possible and provide exact instructions for running it from normal Windows PowerShell.
+
+## 5. DOCUMENTATION
+
+Record this prompt in PROMPTS.md.
+
+Update TASKS.md, README.md, diagram.md, and ai-usage.md to reflect only verified progress.
+
+Do not change or redeploy the existing production frontend and backend.
+
+## EXECUTION BOUNDARY
+
+Complete Phase 4 only.
+
+Do not push changes to GitHub yet.
+Do not submit the assignment.
+Do not fabricate evidence.
+
+## FINAL REPORT
+
+Report:
+
+- Files created or modified.
+- Actual tests performed.
+- Script readiness.
+- Exact execution commands.
+- Any unresolved blockers.
+- Evidence that still needs to be captured.
+
+Execute autonomously.
+
+## Phase 5 prompt
+
+Review the five authentic screenshots for the public mobile Pages site, Worker JSON, completed mission, open Quick Tunnel, and the same unavailable tunnel URL. Reconcile the recorded QUIC run, the failed Windows DNS probes, and Liat's later 5G incognito observation at approximately 19:42 Israel time without rewriting the automated results. Use a different tunnel run only if it has matching complete evidence.
+
+Finalize the README, diagram, AI workflow, and task checklist with permanent URLs, architecture, deployment, test outcomes, evidence, troubleshooting, security, reflection, and limitations. Rerun tests, recheck production where reachable, and audit all publication files and screenshots for sensitive information.
+
+Publish to the existing public `liatkaf/L10-Fullstack` repository only after evidence is reviewed. Preserve existing history and verify the account, remote, approved files, public visibility, final commit, and clean synchronized working tree. If Codex cannot publish, prepare `publish-phase5.ps1` for normal Windows PowerShell. Do not submit or choose a grade.

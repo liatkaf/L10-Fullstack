@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run simulated business and technology missions at Liat's AI Mission Control.">
+  <meta name="theme-color" content="#080c17">
+  <title>Liat's AI Mission Control</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">✦</span> Mission Control</a>
+    <nav aria-label="Dashboard navigation">
+      <a href="#specialists">Specialists</a>
+      <a href="#mission">Missions</a>
+      <a href="#telemetry">Telemetry</a>
+    </nav>
+    <span class="simulation"><i aria-hidden="true"></i> Educational simulation</span>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="welcome">
+      <canvas id="orbit" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> BAR-ILAN UNIVERSITY · TECHNOLOGY MANAGEMENT</p>
+        <h1 id="welcome">Liat's AI<br><em>Mission Control</em></h1>
+        <p class="intro">I'm Liat, a Technology Management student at Bar-Ilan University. Choose a simulated specialist and see how a technology or business mission runs from request to result.</p>
+        <a class="hero-link" href="#specialists">Launch Mission Control <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section id="specialists" tabindex="-1" aria-labelledby="specialist-heading">
+      <div class="heading">
+        <div><h2 id="specialist-heading">Mission specialists</h2><p>Select an agent to load its mission catalog.</p></div>
+      </div>
+      <div class="roster" role="group" aria-label="Specialist selection">
+        <button class="agent atlas" type="button" data-agent="atlas" aria-pressed="true">
+          <span class="agent-symbol" aria-hidden="true"><i></i></span>
+          <span class="agent-text"><strong>Atlas</strong><span>Business Analyst</span></span>
+          <span class="select-mark" aria-hidden="true"></span>
+        </button>
+        <button class="agent nova" type="button" data-agent="nova" aria-pressed="false">
+          <span class="agent-symbol" aria-hidden="true"><i></i></span>
+          <span class="agent-text"><strong>Nova</strong><span>Innovation Specialist</span></span>
+          <span class="select-mark" aria-hidden="true"></span>
+        </button>
+        <button class="agent orion" type="button" data-agent="orion" aria-pressed="false">
+          <span class="agent-symbol" aria-hidden="true"><i></i></span>
+          <span class="agent-text"><strong>Orion</strong><span>Project Manager</span></span>
+          <span class="select-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="mission" aria-label="Mission workspace" class="workspace">
+      <div class="panel launcher">
+        <h2>Launch a mission</h2>
+        <form id="mission-form">
+          <label for="mission-select">Mission</label>
+          <select id="mission-select" disabled><option value="">Loading mission catalog…</option></select>
+          <p id="mission-brief" class="mission-brief"></p>
+          <button type="submit" id="launch" class="primary" disabled><span aria-hidden="true">▶</span> Launch mission</button>
+        </form>
+        <button type="button" id="retry" class="secondary" hidden>Retry connection</button>
+        <p class="status ready" id="status" role="status" aria-live="polite">Ready · Connecting to the Worker</p>
+      </div>
+      <div class="panel output">
+        <div class="panel-top"><h2>Mission output</h2><span class="panel-tag">WORKER RESPONSE</span></div>
+        <div id="result" aria-busy="false">
+          <div class="empty"><span aria-hidden="true">⌘</span><p>Awaiting mission data</p></div>
+        </div>
+        <details id="raw" hidden><summary>Raw JSON response</summary><pre id="json" tabindex="0" aria-label="Raw JSON response"></pre></details>
+      </div>
+    </section>
+
+    <section class="telemetry" id="telemetry" aria-labelledby="telemetry-heading">
+      <div class="heading">
+        <div><h2 id="telemetry-heading">Session telemetry</h2><p>Activity from this browser session.</p></div>
+        <button type="button" id="reset" class="secondary">Reset session</button>
+      </div>
+      <dl class="statistics" aria-label="Mission statistics">
+        <div><dt>Completed</dt><dd id="completed">0</dd></div>
+        <div><dt>Failed attempts</dt><dd id="failed">0</dd></div>
+        <div><dt>Avg. completed time</dt><dd id="latency">—</dd></div>
+      </dl>
+      <div class="workspace">
+        <div class="panel"><h3>Activity log</h3><p id="empty-log">No mission requests yet.</p><ol id="log"></ol></div>
+        <div class="panel flow-panel">
+          <h3>Request flow</h3>
+          <div class="flow" role="group" aria-label="Inspect the request flow">
+            <button type="button" data-flow="browser" aria-pressed="true">Browser</button>
+            <span aria-hidden="true">›</span>
+            <button type="button" data-flow="worker" aria-pressed="false">Worker</button>
+            <span aria-hidden="true">›</span>
+            <button type="button" data-flow="json" aria-pressed="false">JSON</button>
+          </div>
+          <p id="flow-detail" aria-live="polite">The browser sends the selected agent and mission as an HTTP request.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">Liat's AI Mission Control <span>Bar-Ilan University · Generative AI</span></footer>
+</body>
+</html>
