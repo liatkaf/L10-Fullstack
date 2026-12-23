@@ -1,6 +1,6 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([switch]$EvidenceReviewed, [switch]$AllowMissingTunnelOpen)
+param([switch]$EvidenceReviewed, [switch]$AllowMissingTunnelOpen, [switch]$Phase6Audit)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -74,6 +74,7 @@ $textPaths = @(
     'tests/production.mjs', 'worker/package.json', 'worker/worker.js', 'worker/wrangler.json'
 )
 if (Test-Path -LiteralPath 'screens/capture-log.md' -PathType Leaf) { $textPaths += 'screens/capture-log.md' }
+if ($Phase6Audit) { $textPaths += 'AUDIT.md' }
 $approved = $textPaths + @($screenshots.Keys | ForEach-Object { "screens/$_" })
 $summary = [ordered]@{ Repository = $url; Evidence = 'Pending'; Authentication = 'Pending'; Audit = 'Pending'; Commit = 'Pending'; Push = 'Pending'; Verification = 'Pending' }
 $failed = $false
@@ -142,9 +143,18 @@ try {
     $null = Invoke-Checked $git ($authArgs + @('fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main')) 'Could not refresh origin/main'
     $base = Invoke-Checked $git @('rev-parse', 'refs/remotes/origin/main') 'Could not read origin/main'
     $head = Invoke-Checked $git @('rev-parse', 'HEAD') 'Could not read local main'
-    $baseline = '164ebfd60a2f2e2067917997b9525b3378df6fb0'
-    $null = Invoke-Checked $git @('merge-base', '--is-ancestor', $baseline, $base) 'The remote does not contain the verified Phase 1 baseline'
-    $message = 'Publish L10 Full Stack application and verified evidence'
+    $baseline = if ($Phase6Audit) { 'd47ef760c49e7e9a7fd04e27e45823f1815215ef' } else { '164ebfd60a2f2e2067917997b9525b3378df6fb0' }
+    $null = Invoke-Checked $git @('merge-base', '--is-ancestor', $baseline, $base) 'The remote does not contain the verified publication baseline'
+    $message = if ($Phase6Audit) { 'Document independent L10 submission audit' } else { 'Publish L10 Full Stack application and verified evidence' }
+    if ($Phase6Audit) {
+        $auditPaths = @('AUDIT.md','README.md','TASKS.md','DEPLOYMENT.md','diagram.md','ai-usage.md',
+            'screens/capture-log.md','publish-phase5.ps1')
+        $changes = (Invoke-Checked $git @('diff','--name-only',$base) 'Could not inspect Phase 6 changes') + "`n" +
+            (Invoke-Checked $git @('ls-files','--others','--exclude-standard') 'Could not inspect untracked Phase 6 files')
+        if (@($changes -split '\r?\n' | Where-Object { $_ -and $_ -cnotin $auditPaths }).Count) {
+            throw 'Phase 6 publication accepts only the reviewed documentation and publication script changes.'
+        }
+    }
     $resume = $false
     if ($head -cne $base) {
         $parent = Invoke-Checked $git @('rev-list','--parents','-n','1','HEAD') 'Could not inspect local commit parents'

@@ -22,7 +22,7 @@ flowchart LR
     Browser <-->|JSON mission API over HTTPS with CORS| Worker["Separate Cloudflare Worker · workers.dev"]
 ```
 
-The deployment script verifies the Worker before inserting its canonical HTTPS origin in `site/config.js`. It then uploads the four static files in `site/` with Cloudflare Pages Direct Upload. The permanent Pages and Worker origins passed public smoke tests. [Production deployment record](DEPLOYMENT.md)
+The deployment script verifies the Worker before inserting its canonical HTTPS origin in `site/config.js`. It then uploads the four static files in `site/` with Cloudflare Pages Direct Upload. The deployment and later browser capture verified the production flow. The review retrieved the Worker origin from the published GitHub configuration. [Production deployment record](DEPLOYMENT.md) · [Browser capture log](screens/capture-log.md)
 
 ## Quick Tunnel experiment
 

@@ -17,7 +17,7 @@ Cloudflare Pages serves HTML, CSS, and JavaScript. The browser requests the cata
 
 ## Development status
 
-Liat confirmed Phase 1 publication at commit `164ebfd60a2f2e2067917997b9525b3378df6fb0` and ran a Nova mission in a local desktop browser. Phase 3 deployment and production smoke results are recorded in [DEPLOYMENT.md](DEPLOYMENT.md). [Public GitHub repository](https://github.com/liatkaf/L10-Fullstack)
+The project and reviewed Phase 5 evidence were published at `d47ef760c49e7e9a7fd04e27e45823f1815215ef`. The Phase 6 review verified the public repository and read its production configuration. The deployment checks and external browser results are documented separately. [Public GitHub repository](https://github.com/liatkaf/L10-Fullstack) · [Deployment record](DEPLOYMENT.md) · [Independent requirements audit](AUDIT.md)
 
 | Directory | Purpose |
 | --- | --- |

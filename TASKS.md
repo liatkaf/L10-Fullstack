@@ -17,7 +17,7 @@
 - [x] Implement the Worker and execute 18 HTTP API tests plus six dashboard event tests against the local Worker harness.
 - [x] Serve the separate local page with Python and verify its HTTP response.
 - [x] Liat confirmed that the local dashboard opened and a Nova mission completed in a desktop browser.
-- [ ] Complete mobile browser inspection.
+- [x] Review the physical-phone Pages screenshot and successful external emulation at four mobile widths.
 
 ## Phase 3 — Production deployment
 
@@ -25,7 +25,7 @@
 - [x] Prepare a separate Worker configuration, pin project-local Wrangler, and build the Pages Direct Upload procedure with production smoke tests.
 - [x] Install Wrangler and generate its lockfile in normal Windows PowerShell.
 - [x] Deploy to Cloudflare Pages and Workers and verify both permanent URLs. See [DEPLOYMENT.md](DEPLOYMENT.md).
-- [ ] Verify the updated mobile layout and live dashboard result rendering. The Codex browser run could not reach the page runtime.
+- [x] Verify mobile layout and live result rendering in the external browser run. See [capture log](screens/capture-log.md).
 
 ## Phase 4 — Quick Tunnel experiment
 
@@ -43,4 +43,6 @@
 - [x] Rerun the 24 local API and dashboard tests.
 - [x] Prepare automated production captures and labeled supplemental desktop tunnel and mobile-emulation captures.
 - [x] Review the external production browser captures for Worker JSON, mission response, and mobile emulation.
-- [ ] Publish the reviewed project and verify GitHub synchronization with the tunnel-open omission explicitly accepted.
+- [x] Publish Phase 5 with the documented tunnel-open omission at `d47ef760c49e7e9a7fd04e27e45823f1815215ef`.
+- [x] Verify the public repository and published configuration, rerun the 24 local tests, and complete the [independent requirements audit](AUDIT.md).
+- [ ] Push the Phase 6 documentation follow-up and verify remote synchronization.
